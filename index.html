@@ -7,17 +7,18 @@
 <meta name="theme-color" content="#17335c">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
-<title>대만 격자 지도</title>
+<title>투어코스꿀팁</title>
 <style>
 html,body{margin:0;height:100%;background:#17335c;color:#fff;font-family:"IBM Plex Sans KR","Noto Sans KR","Apple SD Gothic Neo",sans-serif}
 #lock,#wait{display:none;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:14px;padding:24px;box-sizing:border-box;text-align:center}
 #wait{display:flex}
 img{width:104px;height:104px;border-radius:24px}
-h1{margin:0;font-size:26px}p{margin:0;color:#c9d6e8;font-size:16px}
+h1{margin:0;font-size:26px}p{margin:0;color:#c9d6e8;font-size:16px;word-break:keep-all;text-wrap:balance}
 input,button{width:min(280px,80vw);height:52px;box-sizing:border-box;border-radius:10px;font:inherit}
 input{border:1px solid #6d8ab5;background:#fff;color:#14233a;font-size:20px;text-align:center;letter-spacing:4px}
 button{border:0;background:#ffd873;color:#17335c;font-size:18px;font-weight:700}
 :focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+.by{font-size:14px;line-height:1.6}
 #msg{min-height:24px;color:#ffd1c4}
 </style>
 </head>
@@ -25,11 +26,12 @@ button{border:0;background:#ffd873;color:#17335c;font-size:18px;font-weight:700}
 <div id="wait">불러오는 중입니다.</div>
 <form id="lock">
   <img src="icon-192.png" alt="">
-  <h1>대만 격자 지도</h1>
+  <h1>투어코스꿀팁</h1>
   <p><label for="pw">인증번호를 넣어 주세요. 한 번만 넣으면 기억합니다.</label></p>
   <input id="pw" type="password" autocomplete="current-password">
   <button>열기</button>
   <div id="msg" role="status"></div>
+  <p class="by">버전 1.01<br>만든이 허니<br>저작권 © 2026 허니</p>
 </form>
 <script>
 (function () {

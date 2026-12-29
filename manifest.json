@@ -1,6 +1,6 @@
 {
-  "name": "대만 격자 지도",
-  "short_name": "대만지도",
+  "name": "투어코스꿀팁",
+  "short_name": "투어코스꿀팁",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
