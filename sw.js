@@ -1,5 +1,5 @@
-/* 투어코스꿀팁 - 오프라인 저장. 앱 본체는 twmap, 큰 자료(관광청·시각표)는 twdata에 따로 둠 */
-var CACHE = 'twmap-r6', BIG = 'twdata';
+/* 대만코스꿀팁 - 오프라인 저장. 앱 본체는 twmap, 큰 자료(관광청·시각표)는 twdata에 따로 둠 */
+var CACHE = 'twmap-r7', BIG = 'twdata';
 var FILES = ['./', './index.html', './app.json', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 var DATA = ["./d/time-bus.ea516d4f.js","./d/time-line.494cd96d.js","./d/time-rail.419b558f.js","./d/time-tour.daba3a2e.js","./d/time-trip.ee48a1c7.js","./d/tour-a.21cc7c31.js","./d/tour-a2.877a5618.js","./d/tour-h.215de196.js","./d/tour-h2.3817187e.js","./d/tour-r.17d2ab95.js","./d/tour-r2.a93d8ca0.js","./d/tour-s.b28baf1b.js","./d/tour-s2.a82d0b6d.js"];
 function fill() { return caches.open(BIG).then(function (c) { return Promise.all(DATA.map(function (u) { return c.match(u).then(function (m) { return m || c.add(u).catch(function () { }); }); })).then(function () { return c.keys(); }).then(function (ks) { var keep = DATA.map(function (u) { return new URL(u, location.href).href; }); return Promise.all(ks.filter(function (k) { return keep.indexOf(k.url) < 0; }).map(function (k) { return c.delete(k); })); }); }); }
